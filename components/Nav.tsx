@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { trackDownload } from "@/lib/analytics";
-import { APP_VERSION, PKG_URL } from "@/lib/version";
+import { APP_VERSION, IOS_APP_STORE_URL, PKG_URL } from "@/lib/version";
 
 export function Nav() {
   const pathname = usePathname();
@@ -20,7 +20,7 @@ export function Nav() {
 
   return (
     <nav className="fixed top-0 w-full z-50 backdrop-blur-xl bg-black/70 border-b border-white/5">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
         <a href="/" onClick={goHome} className="flex items-center gap-2 cursor-pointer">
           <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round">
@@ -30,17 +30,17 @@ export function Nav() {
           </div>
           <span className="font-semibold text-sm tracking-tight">Copied</span>
         </a>
-        <div className="flex items-center gap-6">
+        <div className="flex items-center gap-3 sm:gap-6">
           {/* Hide nav links on mobile, show on md+ */}
           <a href="/#features" className="hidden md:inline text-sm text-[var(--text-secondary)] hover:text-white transition-colors">Features</a>
           <Link href="/blog/reverse-engineering-copied" className="hidden md:inline text-sm text-[var(--text-secondary)] hover:text-white transition-colors">Blog</Link>
           <Link href="/support" className="hidden md:inline text-sm text-[var(--text-secondary)] hover:text-white transition-colors">Support</Link>
-          <Link href="/beta" className="text-sm text-[var(--text-secondary)] hover:text-white transition-colors">Beta</Link>
+          <a href={IOS_APP_STORE_URL} className="whitespace-nowrap text-sm text-[var(--text-secondary)] hover:text-white transition-colors">iOS App</a>
           <a href="/#download" className="hidden md:inline text-sm text-[var(--text-secondary)] hover:text-white transition-colors">Download</a>
           <a
             href={PKG_URL}
             onClick={() => trackDownload({ location: "nav_cta", variant: "license", version: APP_VERSION })}
-            className="text-sm px-4 py-1.5 rounded-full bg-white text-black font-medium hover:bg-white/90 transition-colors"
+            className="whitespace-nowrap text-sm px-4 py-1.5 rounded-full bg-white text-black font-medium hover:bg-white/90 transition-colors"
           >
             Get Copied
           </a>

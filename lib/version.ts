@@ -18,6 +18,8 @@ export const APP_VERSION = process.env.NEXT_PUBLIC_APP_VERSION ?? LATEST_RELEASE
 
 export const GITHUB_REPO = "MagnetonIO/copied-app";
 
+export const IOS_APP_STORE_URL = "https://apps.apple.com/app/id6764115611";
+
 export const PKG_FILENAME = `Copied-v${APP_VERSION}.pkg`;
 
 export const PKG_URL =

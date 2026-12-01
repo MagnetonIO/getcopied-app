@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { IOS_APP_STORE_URL } from "@/lib/version";
 
 const RELEASES_URL =
   "https://github.com/MagnetonIO/copied-app/releases/latest";
@@ -19,9 +20,9 @@ export function Footer() {
           </span>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-[var(--text-tertiary)]">
-          <Link href="/beta" className="hover:text-white transition-colors">
-            Beta
-          </Link>
+          <a href={IOS_APP_STORE_URL} className="hover:text-white transition-colors">
+            iPhone &amp; iPad
+          </a>
           <Link href="/support" className="hover:text-white transition-colors">
             Support
           </Link>

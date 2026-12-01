@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
+import { IOS_APP_STORE_URL } from "@/lib/version";
 
 export const metadata: Metadata = {
   title: "Documentation",
@@ -183,11 +184,10 @@ export default function DocsPage() {
             />
 
             <p className="mt-3">
-              Beta access and iCloud Sync activation are separate. You can{" "}
-              <a href="/beta" className="link">request iOS beta access</a> or use the{" "}
-              <a href="https://testflight.apple.com/join/A54b13Rv" className="link">public TestFlight link</a>.
-              A beta request does not activate iCloud Sync or confirm a TestFlight invitation.
-              Apple offer codes, when available, are redeemed through Apple, not as website license keys in Copied.
+              Copied for iPhone and iPad is now available on the{" "}
+              <a href={IOS_APP_STORE_URL} className="link">App Store</a>; TestFlight is not required.
+              {" "}Installing the free app and unlocking iCloud Sync are separate. TestFlight purchases are free test transactions and do not carry over to the App Store version.
+              {" "}Apple offer codes, when available, are redeemed through Apple, not as website license keys in Copied.
             </p>
 
             <SubHeading>What gets synced</SubHeading>

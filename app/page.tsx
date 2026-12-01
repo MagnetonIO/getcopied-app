@@ -5,7 +5,7 @@ import { useState } from "react";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { trackDownload, trackUnlockClick } from "@/lib/analytics";
-import { APP_VERSION, PKG_URL, RELEASES_URL } from "@/lib/version";
+import { APP_VERSION, IOS_APP_STORE_URL, PKG_URL, RELEASES_URL } from "@/lib/version";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -46,13 +46,13 @@ function Hero() {
         <motion.div variants={fadeUp} className="mb-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs text-[var(--text-secondary)] mb-8">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-            Now on macOS &middot; iOS Beta available
+            Available on Mac, iPhone &amp; iPad
           </div>
         </motion.div>
 
         <motion.h1
           variants={fadeUp}
-          className="text-6xl md:text-7xl font-bold tracking-tight leading-[1.05] mb-6"
+          className="text-4xl sm:text-6xl md:text-7xl font-bold leading-[1.05] mb-6"
         >
           Your clipboard,
           <br />
@@ -69,7 +69,7 @@ function Hero() {
           text on the fly, and syncs across all your Macs and iOS devices.
         </motion.p>
 
-        <motion.div variants={fadeUp} className="flex items-center justify-center gap-4">
+        <motion.div variants={fadeUp} className="flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-4">
           <a
             href={PKG_URL}
             onClick={() => trackDownload({ location: "hero", variant: "license", version: APP_VERSION })}
@@ -81,10 +81,10 @@ function Hero() {
             Download for Mac
           </a>
           <a
-            href="/beta"
+            href={IOS_APP_STORE_URL}
             className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/20 text-white/80 font-medium text-base hover:bg-white/5 transition-all"
           >
-            Join iOS Beta
+            Get for iPhone &amp; iPad
           </a>
           <a
             href="https://github.com/MagnetonIO/copied-app"
@@ -263,7 +263,7 @@ function CodeDemo() {
 
         <motion.div variants={fadeUp} className="flex flex-col md:flex-row gap-6 items-start">
           {/* Code snippet */}
-          <div className="flex-1 rounded-2xl border border-white/10 bg-black overflow-hidden">
+          <div className="w-full min-w-0 md:w-auto flex-1 rounded-2xl border border-white/10 bg-black overflow-hidden">
             <div className="flex items-center gap-2 px-4 py-2 border-b border-white/5 text-xs text-[var(--text-tertiary)]">
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
               Detected: Swift
@@ -285,7 +285,7 @@ function CodeDemo() {
           </div>
 
           {/* Card result */}
-          <div className="flex-1 rounded-2xl border border-white/10 bg-[var(--bg-card)] p-4">
+          <div className="w-full min-w-0 md:w-auto flex-1 rounded-2xl border border-white/10 bg-[var(--bg-card)] p-4">
             <div className="flex items-center gap-3 mb-3">
               <div className="text-emerald-400">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
@@ -326,7 +326,7 @@ function Shortcuts() {
           </p>
         </motion.div>
 
-        <motion.div variants={fadeUp} className="inline-grid grid-cols-2 gap-x-16 gap-y-6 text-left">
+        <motion.div variants={fadeUp} className="inline-grid grid-cols-1 sm:grid-cols-2 gap-x-16 gap-y-6 text-left">
           <ShortcutRow keys={["Ctrl", "Shift", "C"]} action="Toggle Copied" />
           <ShortcutRow keys={["Enter"]} action="Copy & close" />
           <ShortcutRow keys={["⌘", "1–9"]} action="Quick paste" />
@@ -400,6 +400,12 @@ function Download() {
             <span className="text-xs text-black/50 font-normal">.pkg</span>
           </a>
           <a
+            href={IOS_APP_STORE_URL}
+            className="inline-flex items-center gap-3 px-6 py-4 rounded-2xl border border-white/20 text-white/80 font-medium text-base hover:bg-white/5 transition-all"
+          >
+            Get for iPhone &amp; iPad
+          </a>
+          <a
             href="/buy?app=mac"
             onClick={() => trackUnlockClick("download_section")}
             className="inline-flex items-center gap-3 px-6 py-4 rounded-2xl border border-white/20 text-white/80 font-medium text-base hover:bg-white/5 transition-all"
@@ -410,7 +416,7 @@ function Download() {
         </motion.div>
 
         <motion.p variants={fadeUp} className="mt-6 text-xs text-[var(--text-tertiary)]">
-          Requires macOS Sequoia (15.0) or later (Apple Silicon &amp; Intel) or iOS 18.0+ (iPhone &amp; iPad — Beta).
+          Requires macOS Sequoia (15.0) or later (Apple Silicon &amp; Intel) or iOS 18.0+ (iPhone &amp; iPad).
         </motion.p>
         <motion.div variants={fadeUp} className="mt-5 mx-auto max-w-xl">
           <p className="mb-2 text-xs text-[var(--text-tertiary)]">Or install with Homebrew</p>
